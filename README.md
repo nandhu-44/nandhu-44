@@ -13,14 +13,14 @@
   <a href="https://discord.com/users/820502577783373884"><img src="https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
 </p>
 
-## 👨‍💻 About Me
+## About Me
 
-- 💼 Intern at **Bosch Global Software Technologies** · previously **Laennec AI**, **IIT Kharagpur** and **IIST**
-- 🤖 LLM safety & RAG systems, computer vision, and accessible AI · top 5 at **NCVPRIPG'24** with [AutoEval](https://github.com/nandhu-44/AutoEval)
-- 🎓 Integrated M.Sc. CS (AI & Data Science) at **CUSAT** · 9.31 CGPA · GATE 2026 (DA) qualified
-- 🌱 Host of **AI Wednesday** at Tinkerspace · mentor and organizer with **TinkerHub**
+- Intern at **Bosch Global Software Technologies**
+- Working on LLM safety & RAG systems, computer vision, and accessible AI
+- Integrated M.Sc. CS (AI & Data Science) at **CUSAT** · 9.31 CGPA · GATE 2026 (DA) qualified
+- Host of **AI Wednesday** at Tinkerspace · mentor and organizer with **TinkerHub**
 
-## 🚀 Featured Project
+## Featured Project
 
 <table>
   <tr>
@@ -45,7 +45,7 @@ npx git-tm   # inside any repository
 
 <a href="https://github.com/nandhu-44/Git-Time-Machine"><img src="https://raw.githubusercontent.com/nandhu-44/Git-Time-Machine/main/docs/img/demo.gif" alt="Git Time Machine: time travel between two commits, then the history of a few lines" width="100%" /></a>
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 **AI / ML & LLMs**
 
@@ -83,7 +83,7 @@ npx git-tm   # inside any repository
   <img src="https://img.shields.io/badge/Neo4j-4581C3?style=flat-square&logo=neo4j&logoColor=white" alt="Neo4j" />
 </p>
 
-## 📊 GitHub Stats
+## GitHub Stats
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=nandhu-44&label=Profile%20views&color=7aa2f7&style=flat-square" alt="Profile views" />
@@ -106,7 +106,7 @@ npx git-tm   # inside any repository
   </picture>
 </p>
 
-## ☕ Support
+## Support
 
 <p>
   <a href="https://github.com/sponsors/nandhu-44"><img src="https://img.shields.io/badge/GitHub_Sponsors-Sponsor_me-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors" /></a>
