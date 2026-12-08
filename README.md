@@ -13,6 +13,10 @@
   <a href="https://discord.com/users/820502577783373884"><img src="https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
 </p>
 
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=nandhu-44&label=Profile%20views&color=7aa2f7&style=flat-square" alt="Profile views" />
+</p>
+
 ## About Me
 
 - Intern at **Bosch Global Software Technologies**
@@ -84,10 +88,6 @@ npx git-tm   # inside any repository
 </p>
 
 ## GitHub Stats
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=nandhu-44&label=Profile%20views&color=7aa2f7&style=flat-square" alt="Profile views" />
-</p>
 
 <p align="center">
   <img src="./assets/stats.svg" alt="GitHub stats" height="180" />
