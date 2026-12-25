@@ -2,7 +2,14 @@ name: Update profile cards
 
 # Regenerates the stats images used in README.md and commits them to main.
 # Cards are generated here (not hotlinked from public instances), so they
-# never break because of rate limits or paused deployments.
+# never break because of rate limits or paused deployments. If GitHub's API
+# has a bad day the run fails, and the last good cards stay in place.
+#
+# Each card is drawn once in the dark colours, on a transparent background,
+# and recoloured for light mode. README.md shows the one that fits.
+#
+# This job can push to main, so every action is pinned to an exact commit.
+# To update one, replace the hash with the commit of the version you want.
 
 on:
   schedule:
@@ -24,40 +31,52 @@ jobs:
   cards:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Stats card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=7aa2f7&icon_color=bb9af7&text_color=c0caf5&card_width=450&disable_animations=true
-          path: assets/stats.svg
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=7aa2f7&icon_color=bb9af7&text_color=c0caf5&card_width=450&disable_animations=true
+          path: assets/stats-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+          core_version: "" # the version locked by the action, not the newest one on npm
 
+      # The two weights rank a language by code size and by number of repositories, so one big project doesn't outrank the
+      # languages used everywhere else.
       - name: Top languages card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&hide=jupyter%20notebook&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=7aa2f7&text_color=c0caf5&card_width=350&disable_animations=true
-          path: assets/top-langs.svg
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&size_weight=0.5&count_weight=0.5&hide=jupyter%20notebook&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=7aa2f7&text_color=c0caf5&card_width=350&disable_animations=true
+          path: assets/top-langs-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+          core_version: ""
 
       - name: Profile summary card
-        uses: vn7n24fzkq/github-profile-summary-cards@release
+        uses: vn7n24fzkq/github-profile-summary-cards@b3a5e6338c3e18d17c57d7e5e14748681ae433b0 # release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           USERNAME: ${{ github.repository_owner }}
+          NAME: Nandhu Krishnan A
           THEME: tokyonight
           AUTO_PUSH: false
 
-      - name: Move profile summary card
+      - name: Match the colours and make the light versions
         run: |
-          cp profile-summary-card-output/tokyonight/0-profile-details.svg assets/profile-details.svg
+          # The summary card only takes named themes, so give it the background, title, text and accent of the other two.
+          sed -e 's/#1a1b27/none/g; s/#70a5fd/#7aa2f7/g; s/#38bdae/#c0caf5/g; s/#bf91f3/#bb9af7/g' \
+            profile-summary-card-output/tokyonight/0-profile-details.svg > assets/profile-details-dark.svg
           rm -rf profile-summary-card-output
+          for card in stats top-langs profile-details; do
+            sed -e 's/#7aa2f7/#34548a/g; s/#c0caf5/#343b58/g; s/#bb9af7/#7847bd/g' "assets/$card-dark.svg" > "assets/$card.svg"
+          done
 
       - name: Contribution snake
-        uses: Platane/snk/svg-only@v3
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
@@ -68,7 +87,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add assets
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git commit -m "chore: update profile cards"
           git pull --rebase origin main
