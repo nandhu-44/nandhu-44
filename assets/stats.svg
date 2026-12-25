@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Nandhu Krishnan A&#39;s GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 97, Total Commits  : 1525, Total PRs: 77, Total Issues: 11, Contributed to (last year): 5</desc>
+        <desc id="descId">Total Stars Earned: 97, Total Commits  : 1526, Total PRs: 77, Total Issues: 11, Contributed to (last year): 5</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 92.27056827515482;
+        stroke-dashoffset: 92.2604828822821;
       }
     }
   
